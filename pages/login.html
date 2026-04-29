@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Java Hotel — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    
+  --primary: #2563eb;
+  --background: #f5f7fa;
+  --card: #ffffff;
+  --text: #1f2937;
+  --subtext: #6b7280;
+  --border: #e5e7eb;
+  --error: #dc2626;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background: black;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  
+}
+
+/* Main Layout */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Container */
+.login-container {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+}
+
+/* Title */
+.login-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* Input group */
+.fgroup {
+  margin-bottom: 16px;
+}
+
+.fgroup label {
+  display: block;
+  font-size: 13px;
+  color: var(--subtext);
+  margin-bottom: 6px;
+}
+
+.fgroup input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border 0.2s;
+}
+
+.fgroup input:focus {
+  border-color: var(--primary);
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 11px;
+  background: var(--primary);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+/* Error */
+.error-message {
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: center;
+  display: none;
+}
+
+/* Footer */
+.footer {
+  background: black;
+  padding: 16px 32px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: white;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-brand">Grand Java Hotel</div>
+</header>
+
+<main class="main-content">
+<div class="login-container">
+  <h1 class="login-title">Grand Java Hotel</h1>
+
+  <div class="fgroup">
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Enter username">
+  </div>
+
+  <div class="fgroup">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+  </div>
+
+  <button class="btn" onclick="handleLogin()">Login</button>
+
+  <p id="error-message" class="error-message">
+    Invalid username or password
+  </p>
+</div>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2023 Grand Java Hotel Property Management System. All rights reserved.</p>
+</footer>
+
+<script>
+function handleLogin() {
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+  const error = document.getElementById('error-message');
+
+  if (username === "admin" && password === "password") {
+    localStorage.setItem("loggedIn", "true");
+    window.location.href = "hotel.html";
+  } else {
+    error.style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
