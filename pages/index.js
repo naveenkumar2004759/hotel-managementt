@@ -122,7 +122,7 @@ export default function Login() {
           
           <p className="mt-8 text-center text-sm text-zinc-500">
             Don't have an account?{" "}
-            <a href="#" className="text-blue-600 font-semibold hover:underline">
+            <a href="/contact" className="text-blue-600 font-semibold hover:underline">
               Contact Admin
             </a>
           </p>
