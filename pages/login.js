@@ -3,7 +3,7 @@ function handleLogin() {
   const password = document.getElementById('password').value;
   const error = document.getElementById('error-message');
 
-  if (username === "admin" && password === "password") {
+  if (username === "admin" && password === "12345") {
     localStorage.setItem("loggedIn", "true");
     window.location.href = "hotel.html";
   } else {
