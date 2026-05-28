@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import Guests from "../components/Guests";
 
 export default function Hotel() {
   const router = useRouter();
@@ -215,7 +216,7 @@ export default function Hotel() {
                 <div className="bg-gradient-to-br from-red-50 to-white p-6 rounded-3xl border border-red-100 shadow-sm relative overflow-hidden group hover:shadow-md hover:-translate-y-0.5 hover:border-red-200 transition-all duration-300">
                   <div className="absolute -right-4 -top-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
                     <svg className="w-32 h-32 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                  </div>
+                </div>
                   <p className="text-red-700 font-semibold text-sm">Maintenance</p>
                   <h3 className="text-4xl font-black text-red-600 mt-2">{maintenanceRooms}</h3>
                 </div>
@@ -310,48 +311,7 @@ export default function Hotel() {
           )}
 
           {/* GUESTS */}
-          {page === "guests" && (
-            <div className="animate-in fade-in duration-300">
-              <div className="mb-8">
-                <h2 className="text-3xl font-bold tracking-tight text-zinc-900">
-                  Register Guest
-                </h2>
-                <p className="text-zinc-500 text-sm mt-1">
-                  Add a new guest to the directory.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 md:p-8 rounded-3xl border border-zinc-200 shadow-sm max-w-lg">
-                <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-                  <div>
-                    <label className="block mb-1.5 text-sm font-semibold text-zinc-700">
-                      Guest Name
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. John Doe"
-                      className="w-full border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all duration-200"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block mb-1.5 text-sm font-semibold text-zinc-700">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="+91 98765 43210"
-                      className="w-full border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all duration-200"
-                    />
-                  </div>
-
-                  <button className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white py-3.5 rounded-xl font-semibold shadow-md shadow-blue-600/20 transition-all duration-200 mt-2">
-                    Complete Registration
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
+          {page === "guests" && <Guests />}
 
           {/* PLACEHOLDER FOR OTHERS */}
           {(page === "bookings" || page === "billing") && (
