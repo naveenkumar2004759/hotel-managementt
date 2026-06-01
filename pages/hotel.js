@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Guests from "../components/Guests";
+import Booking from "../components/Booking";
+import Billing from "../components/Billing";
 
 export default function Hotel() {
   const router = useRouter();
@@ -311,21 +313,13 @@ export default function Hotel() {
           )}
 
           {/* GUESTS */}
-          {page === "guests" && <Guests />}
+          {page === "guests" && <Guests setPage={setPage} />}
 
           {/* PLACEHOLDER FOR OTHERS */}
-          {(page === "bookings" || page === "billing") && (
-            <div className="animate-in fade-in duration-300">
-               <div className="mb-8">
-                 <h2 className="text-3xl font-bold tracking-tight text-zinc-900 capitalize">
-                   {page}
-                 </h2>
-                 <p className="text-zinc-500 text-sm mt-1">
-                   This module is currently under development.
-                 </p>
-               </div>
-            </div>
-          )}
+          {page === "bookings" && <Booking rooms={rooms} setPage={setPage} />}
+
+          {/* BILLING */}
+          {page === "billing" && <Billing rooms={rooms} />}
         </main>
       </div>
     </div>
