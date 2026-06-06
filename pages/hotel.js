@@ -8,6 +8,7 @@ export default function Hotel() {
   const router = useRouter();
 
   const [page, setPage] = useState("dashboard");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [liveTime, setLiveTime] = useState("");
 
   const [rooms, setRooms] = useState([
@@ -56,6 +57,11 @@ export default function Hotel() {
   const logout = () => {
     localStorage.removeItem("isLoggedIn");
     router.push("/");
+  };
+
+  const handleNavClick = (id) => {
+    setPage(id);
+    setMobileMenuOpen(false);
   };
 
   const totalRooms = rooms.length;
@@ -113,9 +119,9 @@ export default function Hotel() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 font-sans text-zinc-900 flex flex-col">
+    <div className="min-h-screen bg-zinc-50 font-sans text-zinc-900 flex flex-col overflow-x-hidden">
       {/* TOPBAR */}
-      <nav className="sticky top-0 z-40 bg-white border-b border-zinc-200 px-6 py-4 flex items-center justify-between">
+      <nav className="sticky top-0 z-40 bg-white border-b border-zinc-200 px-4 sm:px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-sm shadow-blue-600/20">
             <span className="text-white text-xl font-bold tracking-tight">G</span>
@@ -129,8 +135,23 @@ export default function Hotel() {
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           <div className="text-sm font-medium text-zinc-500">{liveTime}</div>
+          <button
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden text-sm font-medium text-zinc-500 hover:text-blue-700 transition-colors flex items-center gap-2"
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle menu"
+          >
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+              {mobileMenuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+            Menu
+          </button>
           <button
             onClick={logout}
             className="text-sm font-medium text-zinc-500 hover:text-red-600 transition-colors flex items-center gap-2"
@@ -143,14 +164,37 @@ export default function Hotel() {
         </div>
       </nav>
 
-      <div className="flex flex-1 max-w-[1600px] w-full mx-auto">
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white border-b border-zinc-200 px-4 py-4 shadow-sm">
+          <div className="space-y-2">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.id)}
+                className={`w-full text-left rounded-2xl px-4 py-3 flex items-center gap-3 text-sm font-semibold transition-all ${
+                  page === item.id
+                    ? "bg-blue-600 text-white"
+                    : "text-zinc-600 hover:bg-zinc-100"
+                }`}
+              >
+                <svg className={`w-4 h-4 ${page === item.id ? "text-white" : "text-zinc-400"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  {item.icon}
+                </svg>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col md:flex-row flex-1 max-w-[1600px] w-full mx-auto">
         {/* SIDEBAR */}
-        <aside className="w-64 flex-shrink-0 border-r border-zinc-200 bg-white/50 min-h-[calc(100vh-73px)] p-4 hidden md:block">
+        <aside className="w-full md:w-64 flex-shrink-0 border-r border-zinc-200 bg-white/50 min-h-[calc(100vh-73px)] p-4 hidden md:block">
           <div className="space-y-1.5 mt-2">
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => setPage(item.id)}
+                onClick={() => handleNavClick(item.id)}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all group ${
                   page === item.id
                     ? "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md shadow-blue-600/20"
@@ -167,7 +211,7 @@ export default function Hotel() {
         </aside>
 
         {/* CONTENT */}
-        <main className="flex-1 p-6 md:p-10">
+        <main className="flex-1 w-full p-6 md:p-10">
           
           {/* DASHBOARD */}
           {page === "dashboard" && (
