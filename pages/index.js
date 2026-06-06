@@ -34,7 +34,7 @@ export default function Login() {
               <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
                 <span className="text-blue-700 text-xl">G</span>
               </div>
-              Grand Java Hotel
+              Grand Hotel
             </span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
@@ -55,7 +55,7 @@ export default function Login() {
                <div className="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center">
                  <span className="text-white text-xl">G</span>
                </div>
-               Grand Java
+               Grand Hotel
              </span>
           </div>
 
@@ -93,15 +93,7 @@ export default function Login() {
               />
             </div>
 
-            <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" className="rounded border-zinc-300 text-blue-600 focus:ring-blue-600" />
-                <span className="text-zinc-600 font-medium">Remember me</span>
-              </label>
-              <a href="#" className="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
-                Forgot password?
-              </a>
-            </div>
+          
 
             {error && (
               <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-2">
@@ -111,6 +103,7 @@ export default function Login() {
                 {error}
               </div>
             )}
+            
 
             <button
               type="submit"

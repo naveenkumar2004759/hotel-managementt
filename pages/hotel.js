@@ -122,8 +122,7 @@ export default function Hotel() {
           </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-zinc-900 leading-none">
-              Grand Java
-            </h1>
+              Grand Hotel            </h1>
             <p className="text-xs font-medium text-zinc-500 mt-1">
               Property Management
             </p>
@@ -316,7 +315,7 @@ export default function Hotel() {
           {page === "guests" && <Guests setPage={setPage} />}
 
           {/* PLACEHOLDER FOR OTHERS */}
-          {page === "bookings" && <Booking rooms={rooms} setPage={setPage} />}
+          {page === "bookings" && <Booking rooms={rooms} setRooms={setRooms} setPage={setPage} />}
 
           {/* BILLING */}
           {page === "billing" && <Billing rooms={rooms} />}

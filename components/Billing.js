@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export default function Billing({ rooms }) {
+export default function Billing({ rooms, setRooms }) {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState(null);
@@ -59,6 +59,39 @@ export default function Billing({ rooms }) {
       }
 
       alert(`Invoice generated and saved for ${booking.guestName}\nTotal Amount: ₹${totalAmount.toLocaleString("en-IN")}`);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setProcessingId(null);
+    }
+  };
+
+  const handleCheckout = async (booking) => {
+    setProcessingId(booking._id);
+    setError(null);
+    try {
+      const res = await fetch(`/api/bookings/${booking._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "Checked Out", checkedOutAt: new Date() }),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "Failed to check out booking.");
+      }
+
+      // update local bookings list
+      setBookings((cur) => cur.map((b) => (b._id === booking._id ? { ...b, status: "Checked Out" } : b)));
+
+      // mark room available again
+      if (setRooms) {
+        setRooms((curRooms) =>
+          curRooms.map((r) => (r.id === booking.roomId ? { ...r, status: "av", guest: null } : r))
+        );
+      }
+
+      alert(`Checked out ${booking.guestName}. Room ${booking.roomId} is now available.`);
     } catch (err) {
       setError(err.message);
     } finally {

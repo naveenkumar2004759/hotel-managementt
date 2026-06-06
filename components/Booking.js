@@ -7,7 +7,7 @@ const defaultBooking = {
   checkOutDate: "",
 };
 
-export default function Booking({ rooms, setPage, fetchRooms }) {
+export default function Booking({ rooms, setRooms, setPage, fetchRooms }) {
   const [formData, setFormData] = useState(defaultBooking);
   const [guests, setGuests] = useState([]);
   const [bookings, setBookings] = useState([]);
@@ -77,12 +77,15 @@ export default function Booking({ rooms, setPage, fetchRooms }) {
         throw new Error(errorData.error || "Failed to create booking");
       }
 
-      // Optional: Update the room status if your backend doesn't handle this automatically
-      // await fetch(`/api/rooms/${room.id}`, {
-      //   method: "PATCH", // or "PUT"
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ status: "bk" }), // assuming 'bk' is your "booked" status
-      // });
+      // Update the room status to "oc" (occupied) in real-time
+      if (setRooms) {
+        const updatedRooms = rooms.map((room) =>
+          room.id === formData.roomId
+            ? { ...room, status: "oc", guest: { name: guests.find(g => g._id === formData.guestId)?.fullName } }
+            : room
+        );
+        setRooms(updatedRooms);
+      }
 
       // Fetch the updated rooms to reflect the changes immediately in the UI
       if (fetchRooms) {
