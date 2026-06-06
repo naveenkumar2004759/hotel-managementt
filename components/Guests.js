@@ -66,7 +66,6 @@ export default function Guests({ setPage }) {
       const { data: newGuest } = await response.json();
       setGuests((current) => [newGuest, ...current]);
       setFormData(defaultGuest);
-      if (setPage) setPage("dashboard");
     } catch (err) {
       setError(err.message);
     } finally {
