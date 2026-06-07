@@ -10,7 +10,7 @@ export default function Login() {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (username === "admin" && password === "1234") {
+    if (username.toLowerCase() === "admin" && password === "1234") {
       localStorage.setItem("isLoggedIn", "true");
       router.push("/hotel");
     } else {
